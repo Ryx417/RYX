@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "*.c": "c",
+        "neuq_lib_include.h": "c"
+    }
+}
