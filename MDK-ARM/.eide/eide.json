@@ -100,7 +100,8 @@
           "../Library/HAL_lib/STM32F4xx_HAL_Driver/Inc/Legacy",
           "../User",
           "../Library/NEUQ_lib",
-          "../Library/NEUQ_lib/NEUQ_lib_Driver"
+          "../Library/NEUQ_lib/NEUQ_lib_Driver",
+          "../Library/NEUQ_lib/NEUQ_lib_Debug"
         ],
         "libList": [],
         "defineList": [
