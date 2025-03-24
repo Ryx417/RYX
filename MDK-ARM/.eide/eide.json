@@ -101,7 +101,8 @@
           "../User",
           "../Library/NEUQ_lib",
           "../Library/NEUQ_lib/NEUQ_lib_Driver",
-          "../Library/NEUQ_lib/NEUQ_lib_Debug"
+          "../Library/NEUQ_lib/NEUQ_lib_Debug",
+          "../Library/NEUQ_lib/NEUQ_lib_Device"
         ],
         "libList": [],
         "defineList": [
