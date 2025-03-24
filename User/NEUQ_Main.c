@@ -10,6 +10,8 @@ void User_Main(void){
 
     while(1){
         // printf("UART_0:Welcome TO NEUQ_SmartCar\n");
-
+        NEUQ_MPU6050_read_data();
+        // HAL_Delay(100);
+        printf("%f,%f,%f\n",MPU6050_Data_get.Gyro_X,MPU6050_Data_get.Gyro_Y,MPU6050_Data_get.Gyro_Z);
     }
 }

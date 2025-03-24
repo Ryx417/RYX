@@ -2,7 +2,7 @@
 #include "stdio.h"
 
 void NEUQ_Debug_init(void){
-    NEUQ_Uart_init(UART_0,UART_BAUD_115200);
+    NEUQ_Uart_init(UART_0,UART_BAUD_2000000);
 }
 
 int fputc(int ch, FILE *f) {
