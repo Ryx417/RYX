@@ -71,16 +71,17 @@ void NEUQ_PWM_init(PWM_Ports_ENUM PWM_Port_select,uint32_t frequency,uint32_t du
     HAL_GPIO_Init(gpio_group, &GPIO_initure);
 
     /*配置定时器设置*/
+
+    uint32_t timer_clock = 84000000UL;  // 统一定时器时钟频率
+    uint32_t prescaler = (timer_clock / (frequency * PWM_MAX));
+    if (prescaler > 0xFFFF) prescaler = 0xFFFF;  // 限制最大值
+
     if(Handle_use->Instance==TIM1 || Handle_use->Instance==TIM8){//TIM1和8是挂载在APB2高速总线上的，其他TIM在APB1上
-        Handle_use->Init.ClockDivision=TIM_CLOCKDIVISION_DIV2;//将TIM1和8时钟二分频，这样所有TIM的时钟速率一致
+        prescaler=prescaler*2-1;//将TIM1和8时钟二分频，这样所有TIM的时钟速率一致
     }
     else{
-        Handle_use->Init.ClockDivision=TIM_CLOCKDIVISION_DIV1;
-    }
-    
-    uint32_t timer_clock = 84000000UL;  // 统一定时器时钟频率
-    uint32_t prescaler = (timer_clock / (frequency * PWM_MAX)) - 1;
-    if (prescaler > 0xFFFF) prescaler = 0xFFFF;  // 限制最大值
+        prescaler=prescaler-1;
+    }    
 
     Handle_use->Init.Prescaler = (uint16_t)prescaler;//理论的最小频率约为0.128hz，最大值约为8.4khz，超过此范围会被限幅
     Handle_use->Init.Period=PWM_MAX-1;//满占空比为10000，修改为1000后可以将上述频率提高十倍
@@ -88,7 +89,7 @@ void NEUQ_PWM_init(PWM_Ports_ENUM PWM_Port_select,uint32_t frequency,uint32_t du
     Handle_use->Init.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE;//自动装载
     HAL_TIM_PWM_Init(Handle_use);
 
-    if(duty>=PWM_MAX){duty=PWM_MAX-1;}
+    if(duty>PWM_MAX){duty=PWM_MAX;}
 
     TIM_OC_InitTypeDef sConfigOC={0};
     sConfigOC.OCMode = TIM_OCMODE_PWM1;  // PWM 模式 1
@@ -130,7 +131,7 @@ void NEUQ_PWM_set_duty(PWM_Ports_ENUM PWM_Port_select,uint32_t duty){
     }
 
     PWM_Port_To_GPIO(PWM_Port_select,&gpio_group,&gpio_pin,&Channel_use);//对PWM通道进行映射
-    if(duty>=PWM_MAX){duty=PWM_MAX-1;}
+    if(duty>PWM_MAX){duty=PWM_MAX;}
     __HAL_TIM_SET_COMPARE(Handle_use, Channel_use, duty);
 }
 

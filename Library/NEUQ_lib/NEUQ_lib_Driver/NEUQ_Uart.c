@@ -42,7 +42,7 @@ void NEUQ_Uart_init(UART_DEV_ENUM DEV_select,UART_BAUD_ENUM BAUD_select){
             break;
         }
         case UART_2:{
-            __HAL_RCC_USART1_CLK_ENABLE();
+            __HAL_RCC_USART3_CLK_ENABLE();
             __HAL_RCC_GPIOB_CLK_ENABLE();
             GPIO_InitTypeDef GPIO_initure={0};
 

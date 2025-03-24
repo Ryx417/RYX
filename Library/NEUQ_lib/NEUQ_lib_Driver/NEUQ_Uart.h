@@ -5,7 +5,7 @@ typedef enum{
     UART_0,         /*TX:PA9 RX:PA10*/
     UART_1,         /*TX:PA2 RX:PA3*/
     UART_2,         /*TX:PB10 RX:PB11*/
-    UART_3,
+    UART_3,         /*TX:PC10 RX:PC11*/
 }UART_DEV_ENUM;
 
 
