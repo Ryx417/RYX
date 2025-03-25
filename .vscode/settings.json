@@ -1,6 +1,8 @@
 {
     "files.associations": {
         "*.c": "c",
-        "neuq_lib_include.h": "c"
+        "neuq_lib_include.h": "c",
+        "stm32f4xx_hal.h": "c",
+        "neuq_lcd200.h": "c"
     }
 }

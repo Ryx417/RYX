@@ -5,3 +5,6 @@
 #include "NEUQ_PWM.h"
 #include "NEUQ_Hard_IIC.h"
 #include "NEUQ_MPU6050.h"
+#include "NEUQ_Hard_SPI.h"
+#include "NEUQ_GPIO.h"
+#include "NEUQ_LCD200.h"
