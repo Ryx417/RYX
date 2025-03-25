@@ -10,6 +10,12 @@ void User_Main(void){
     NEUQ_LCD200_init();
 
     NEUQ_LCD200_DisplayPicture(40,0,240,240,(uint16_t*)NEU_logo);
+
+    NEUQ_GPIO_init(PC2,GPIO_Mode_Output_PushPull,GPIO_High);
+    NEUQ_GPIO_init(PC8,GPIO_Mode_Output_PushPull,GPIO_High);
+
+    NEUQ_PIT_init_ms(PIT_CH1,1);
+    NEUQ_PIT_init_us(PIT_CH2,10);
     // NEUQ_GPIO_init(PB9,GPIO_Mode_Output_PushPull,GPIO_High);
 
     while(1){
