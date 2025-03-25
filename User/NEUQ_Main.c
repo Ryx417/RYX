@@ -9,10 +9,14 @@ void User_Main(void){
     NEUQ_MPU6050_init();
     NEUQ_LCD200_init();
 
+    NEUQ_LCD200_DisplayPicture(40,0,240,240,(uint16_t*)NEU_logo);
+    // NEUQ_GPIO_init(PB9,GPIO_Mode_Output_PushPull,GPIO_High);
+
     while(1){
         // printf("UART_0:Welcome TO NEUQ_SmartCar\n");
         // NEUQ_MPU6050_read_data();
-        // HAL_Delay(100);
+        // HAL_Delay(1);
         // printf("%f,%f,%f\n",MPU6050_Data_get.Gyro_X,MPU6050_Data_get.Gyro_Y,MPU6050_Data_get.Gyro_Z);
+        // NEUQ_GPIO_toggle(PB9);
     }
 }

@@ -2,6 +2,7 @@
 #define _NEUQ_LCD200_H_
 
 #include "stm32f4xx_hal.h"
+#include "NEUQ_CONSTS.h"
 
 
 #define LCD200_SPI_USE  (Hard_SPI_1)
@@ -47,6 +48,12 @@
 #define 	DARK_YELLOW     0x808000    //	暗黄色
 #define 	DARK_GREY       0x404040    //	暗灰色
 
+// 设置变量显示时多余位补0还是补空格
+// 只有 LCD_DisplayNumber() 显示整数 和 LCD_DisplayDecimals()显示小数 这两个函数用到
+// 使用示例： LCD_ShowNumMode(Fill_Zero) 设置多余位填充0，例如 123 可以显示为 000123
+#define  Fill_Zero  0		//填充0
+#define  Fill_Space 1		//填充空格
+
 typedef enum{
     LCD200_DIR_Cross,           //横向
     LCD200_DIR_Cross_Flip,      //横向翻转
@@ -59,7 +66,7 @@ typedef struct{
     uint16_t Pen_Color;
     LCD200_DIR_ENUM Direction;
 
-    uint8_t  ShowNum_Mode;		// 数字显示模式
+    uint8_t  ShowNum_Mode;		// 数字显示模式,Fill_Space 填充空格，Fill_Zero 填充零
     uint16_t Width;            // 屏幕像素长度
     uint16_t Height;           // 屏幕像素宽度	
     uint8_t  X_Offset;         // X坐标偏移，用于设置屏幕控制器的显存写入方式
@@ -71,6 +78,9 @@ void NEUQ_LCD200_SetAddress(uint16_t x1,uint16_t y1,uint16_t x2,uint16_t y2);
 void NEUQ_LCD200_SetPenColor(uint32_t Color);
 void NEUQ_LCD200_SetBackColor(uint32_t Color);
 void NEUQ_LCD200_SetDirection(LCD200_DIR_ENUM dir);
+void NEUQ_LCD200_SetAsciiFont(pFONT *Asciifonts);
+void NEUQ_LCD200_SetTextFont(pFONT *fonts);
+void NEUQ_LCD200_ShowNumMode(uint8_t mode);
 
 
 void NEUQ_LCD200_WriteCommand(uint8_t lcd_command);
@@ -78,6 +88,16 @@ void NEUQ_LCD200_WriteData_8bit(uint8_t lcd_data);
 void NEUQ_LCD200_WriteData_16bit_in_8bit_mode(uint16_t lcd_data);
 void NEUQ_LCD200_WriteBuff(uint16_t *DataBuff, uint16_t DataSize);
 void NEUQ_LCD200_Clear(void);
+
+void NEUQ_LCD200_ClearRect(uint16_t x, uint16_t y, uint16_t width, uint16_t height);
+void NEUQ_LCD200_DrawPoint(uint16_t x,uint16_t y,uint32_t color);
+void NEUQ_LCD200_DisplayChar(uint16_t x, uint16_t y,uint8_t c);
+void NEUQ_LCD200_DisplayString( uint16_t x, uint16_t y, char *p);
+void NEUQ_LCD200_Display_int32( uint16_t x, uint16_t y, int32_t number, uint8_t len);
+void NEUQ_LCD200_DisplayFloat(uint16_t x, uint16_t y, float number, uint8_t len, uint8_t decimal);
+void NEUQ_LCD200_DrawLine(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2);
+void NEUQ_LCD200_DrawCircle(uint16_t x, uint16_t y, uint16_t r);
+void NEUQ_LCD200_DisplayPicture(uint16_t x, uint16_t y, uint16_t width, uint16_t height,uint16_t *rgb565_data);
 
 
 

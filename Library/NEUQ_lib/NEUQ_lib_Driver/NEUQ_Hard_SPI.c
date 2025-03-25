@@ -81,9 +81,13 @@ void NEUQ_Hard_SPI_init(Hard_SPI_DEV_ENUM DEV_select,Hard_SPI_SCK_ENUM SCK_selec
     Handle_use->Init.CRCCalculation=SPI_CRCCALCULATION_DISABLE;       //禁止CRC校验
     Handle_use->Init.CRCPolynomial=1;                                 //CRC校验，无效
 
-    HAL_SPI_Init(Handle_use);
+    printf("spi init res:%d\n",HAL_SPI_Init(Handle_use));
+    
 
     NEUQ_GPIO_init(CS_select,GPIO_Mode_Output_PushPull,GPIO_High);    //初始化片选引脚并拉高
+
+    __HAL_SPI_ENABLE(Handle_use);   // 使能SPI
+    SPI_1LINE_TX(Handle_use);       // 单线发送模式
 
     // HAL_SPI_Transmit
 }
@@ -104,9 +108,13 @@ void NEUQ_Hard_SPI_write_byte(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_se
 
     #else
 
+    // printf("start write byte\n");
     while (!(Handle_use->Instance->SR & SPI_SR_TXE));    // 等待发送缓冲区空
+    // printf("tx fifo empty\n");
     Handle_use->Instance->DR = byte;                     // 写入数据寄存器，开始发送
+    // printf("byte written\n");
     while (Handle_use->Instance->SR & SPI_SR_BSY);      // 等待发送完成
+    // printf("send complete\n");
 
     #endif
 }
@@ -237,5 +245,5 @@ void NEUQ_Hard_SPI_wait_idle(Hard_SPI_DEV_ENUM DEV_select){
         }
     }
 
-    while((Handle_use->Instance->SR & 0x0080) != RESET);
+    while (Handle_use->Instance->SR & SPI_SR_BSY);      // 等待发送完成
 }

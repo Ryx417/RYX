@@ -1,7 +1,13 @@
 #include "NEUQ_lib_include.h"
 
 LCD200_Config_Struct  LCD200_Config={0};
-
+static pFONT *LCD200_AsciiFonts;		// 英文字体，ASCII字符集
+// 因为这类SPI的屏幕，每次更新显示时，需要先配置坐标区域、再写显存，
+// 在显示字符时，如果是一个个点去写坐标写显存，会非常慢，
+// 因此开辟一片缓冲区，先将需要显示的数据写进缓冲区，最后再批量写入显存。
+// 用户可以根据实际情况去修改此处缓冲区的大小，
+// 例如，用户需要显示32*32的汉字时，需要的大小为 32*32*2 = 2048 字节（每个像素点占2字节）
+uint16_t  LCD200_Buff[4096];        // LCD缓冲区，16位宽（每个像素点占2字节）
 
 void NEUQ_LCD200_WriteCommand(uint8_t lcd_command){
 	NEUQ_Hard_SPI_wait_idle(LCD200_SPI_USE);
@@ -37,13 +43,20 @@ void NEUQ_LCD200_WriteBuff(uint16_t *DataBuff, uint16_t DataSize){
 
 void NEUQ_LCD200_init(void){
 	NEUQ_Hard_SPI_init(LCD200_SPI_USE,LCD200_SCK_USE,LCD200_SDA_USE,LCD200_CS_USE);
+	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
+	printf("spi inited\n");
+	NEUQ_GPIO_init(LCD200_DC_USE,GPIO_Mode_Output_PushPull,GPIO_High);
+	NEUQ_GPIO_init(LCD200_BL_USE,GPIO_Mode_Output_PushPull,GPIO_Low);
     HAL_Delay(10);               // 屏幕刚完成复位时（包括上电复位），需要等待5ms才能发送指令
-
 
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
 
  	NEUQ_LCD200_WriteCommand(0x36);       // 显存访问控制 指令，用于设置访问显存的方式
+printf("cmd write\n");
+// HAL_Delay(10);
 	NEUQ_LCD200_WriteData_8bit(0x00);     // 配置成 从上到下、从左到右，RGB像素格式
+	printf("dat written\n");
+	
 
 	NEUQ_LCD200_WriteCommand(0x3A);			// 接口像素格式 指令，用于设置使用 12位、16位还是18位色
 	NEUQ_LCD200_WriteData_8bit(0x05);     // 此处配置成 16位 像素格式
@@ -125,14 +138,18 @@ void NEUQ_LCD200_init(void){
 	NEUQ_Hard_SPI_wait_idle(LCD200_SPI_USE);//	等待通信完成
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);	// 片选拉高		
 
+	printf("init done\n");
+
 // 以下进行一些驱动的默认设置
 	NEUQ_LCD200_SetDirection(LCD200_DIR_Cross);  	      //	设置显示方向
 	NEUQ_LCD200_SetBackColor(LCD_WHITE);           // 设置背景色
     NEUQ_LCD200_SetPenColor(LCD_BLACK);               // 设置画笔色  
 	NEUQ_LCD200_Clear();                           // 清屏
 
-	// LCD_SetAsciiFont(&ASCII_Font24);       // 设置默认字体
-	// LCD_ShowNumMode(Fill_Zero);	      	// 设置变量显示模式，多余位填充空格还是填充0
+	printf("settings done\n");
+
+	NEUQ_LCD200_SetAsciiFont(&ASCII_Font24);       // 设置默认字体
+	NEUQ_LCD200_ShowNumMode(Fill_Space);	      	// 设置变量显示模式，多余位填充空格还是填充0
 
 	// 全部设置完毕之后，打开背光	
 	NEUQ_GPIO_write(LCD200_BL_USE,GPIO_High);  // 引脚输出高电平点亮背光
@@ -220,8 +237,28 @@ void NEUQ_LCD200_SetDirection(LCD200_DIR_ENUM dir){
    NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);	// 片选拉高			
 }
 
+void NEUQ_LCD200_SetAsciiFont(pFONT *Asciifonts){
+	LCD200_AsciiFonts = Asciifonts;
+}
+
+void NEUQ_LCD200_SetTextFont(pFONT *fonts){
+	switch(fonts->Width ){
+		case 12:	LCD200_AsciiFonts = &ASCII_Font12;	break;	// 设置ASCII字符的字体为 1206
+		case 16:	LCD200_AsciiFonts = &ASCII_Font16;	break;	// 设置ASCII字符的字体为 1608
+		case 20:	LCD200_AsciiFonts = &ASCII_Font20;	break;	// 设置ASCII字符的字体为 2010	
+		case 24:	LCD200_AsciiFonts = &ASCII_Font24;	break;	// 设置ASCII字符的字体为 2412
+		case 32:	LCD200_AsciiFonts = &ASCII_Font32;	break;	// 设置ASCII字符的字体为 3216		
+		default: break;
+	}
+}
+
+void NEUQ_LCD200_ShowNumMode(uint8_t mode){
+	LCD200_Config.ShowNum_Mode = mode;
+}
+
 void NEUQ_LCD200_Clear(void){
 	NEUQ_LCD200_SetAddress(0,0,LCD200_Config.Width-1,LCD200_Config.Height-1);			//设置坐标	
+
 	NEUQ_Hard_SPI_switch_to_16bit_mode(LCD200_SPI_USE);
 	
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
@@ -231,7 +268,223 @@ void NEUQ_LCD200_Clear(void){
 	}
 	NEUQ_Hard_SPI_wait_idle(LCD200_SPI_USE);//	等待通信完成
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);;	// 片选拉高	
-	
 	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
 }
 
+void NEUQ_LCD200_ClearRect(uint16_t x, uint16_t y, uint16_t width, uint16_t height){
+	NEUQ_LCD200_SetAddress( x, y, x+width-1, y+height-1);	// 设置坐标	
+	NEUQ_Hard_SPI_switch_to_16bit_mode(LCD200_SPI_USE);
+	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
+	for(int i=0;i<width*height;i++){
+		NEUQ_LCD200_WriteData_16bit(LCD200_Config.Background_Color);
+	}
+	NEUQ_Hard_SPI_wait_idle(LCD200_SPI_USE);//	等待通信完成
+	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);;	// 片选拉高	
+	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
+}
+
+void NEUQ_LCD200_DrawPoint(uint16_t x,uint16_t y,uint32_t color){
+	NEUQ_LCD200_SetAddress(x,y,x,y);	//	设置坐标 
+	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
+	NEUQ_LCD200_WriteData_16bit_in_8bit_mode(LCD200_Config.Pen_Color);
+	NEUQ_Hard_SPI_wait_idle(LCD200_SPI_USE);//	等待通信完成
+	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);;	// 片选拉高	
+} 
+
+void NEUQ_LCD200_DisplayChar(uint16_t x, uint16_t y,uint8_t c){
+	uint16_t i = 0, w = 0;		// 计数变量
+   	uint8_t   disChar;		//存储字符的地址
+
+	c = c - 32; 	// 计算ASCII字符的偏移
+	
+	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
+
+	for(int index = 0; index < LCD200_AsciiFonts->Sizes; index++)	{
+		disChar = LCD200_AsciiFonts->pTable[c*LCD200_AsciiFonts->Sizes + index]; //获取字符的模值
+		for(int counter = 0; counter < 8; counter++){ 
+			if(disChar & 0x01)	{		
+            	LCD200_Buff[i] =  LCD200_Config.Pen_Color;			// 当前模值不为0时，使用画笔色绘点
+			}
+			else{		
+            	LCD200_Buff[i] = LCD200_Config.Background_Color;		//否则使用背景色绘制点
+			}
+			disChar >>= 1;
+			i++;
+         	w++;
+ 			if( w == LCD200_AsciiFonts->Width ){ // 如果写入的数据达到了字符宽度，则退出当前循环
+											   // 进入下一字符的写入的绘制
+				w = 0;
+				break;
+			}        
+		}	
+	}		
+	NEUQ_LCD200_SetAddress( x, y, x+LCD200_AsciiFonts->Width-1, y+LCD200_AsciiFonts->Height-1);	   // 设置坐标	
+	NEUQ_LCD200_WriteBuff(LCD200_Buff,LCD200_AsciiFonts->Width*LCD200_AsciiFonts->Height);          // 写入显存
+}
+
+void NEUQ_LCD200_DisplayString( uint16_t x, uint16_t y, char *p) {  
+	while ((x < LCD200_Config.Width) && (*p != '\0')){	//判断显示坐标是否超出显示区域并且字符是否为空字符
+		NEUQ_LCD200_DisplayChar( x,y,*p);
+		x += LCD200_AsciiFonts->Width; //显示下一个字符
+		p++;	//取下一个字符地址
+	}
+}
+
+void NEUQ_LCD200_Display_int32(uint16_t x, uint16_t y, int32_t number, uint8_t len) {
+    char Number_Buffer[15];        // 最终用于显示的字符串
+    char Temp_Buffer[15];          // 用于初步转换整数 -> 字符串
+
+    // 1. 先把数字转换为字符串（不做格式限制）
+    sprintf(Temp_Buffer, "%d", number);
+
+    uint8_t str_len = strlen(Temp_Buffer);
+
+    if (str_len > len) {
+        // 2. 如果超出指定长度，截断前 len 位（保留开头）
+        strncpy(Number_Buffer, Temp_Buffer, len);
+        Number_Buffer[len] = '\0';  // 确保字符串结尾
+    } else {
+        // 3. 如果没超出，就原样复制
+        strcpy(Number_Buffer, Temp_Buffer);
+    }
+
+    // 4. 显示结果
+    NEUQ_LCD200_DisplayString(x, y, Number_Buffer);
+}
+
+void NEUQ_LCD200_DisplayFloat(uint16_t x, uint16_t y, float number, uint8_t len, uint8_t decimal) {
+    char raw_buf[32];
+    char final_buf[32];
+
+    // 1. 初步格式化为小数点后 decimal 位（比如 %.4f）
+    snprintf(raw_buf, sizeof(raw_buf), "%.*f", decimal, number);
+
+    // 2. 去除末尾多余的 0（不影响小数点前后的真实值）
+    int len_raw = strlen(raw_buf);
+    int dot_pos = -1;
+
+    for (int i = 0; i < len_raw; i++) {
+        if (raw_buf[i] == '.') {
+            dot_pos = i;
+            break;
+        }
+    }
+
+    if (dot_pos != -1) {
+        // 从最后一位向前清除多余的 '0'
+        int end = len_raw - 1;
+        while (end > dot_pos && raw_buf[end] == '0') {
+            raw_buf[end--] = '\0';
+        }
+        // 如果小数点最后也没用了（比如 123.），去掉小数点
+        if (raw_buf[end] == '.') {
+            raw_buf[end] = '\0';
+        }
+    }
+
+    // 3. 最多只保留 len 位
+    if (strlen(raw_buf) > len) {
+        strncpy(final_buf, raw_buf, len);
+        final_buf[len] = '\0';
+    } else {
+        strcpy(final_buf, raw_buf);
+    }
+
+    // 4. 显示结果
+    NEUQ_LCD200_DisplayString(x, y, final_buf);
+}
+
+#define ABS(X)  ((X) > 0 ? (X) : -(X))    
+
+void NEUQ_LCD200_DrawLine(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2){
+	int16_t deltax = 0, deltay = 0, x = 0, y = 0, xinc1 = 0, xinc2 = 0, 
+	yinc1 = 0, yinc2 = 0, den = 0, num = 0, numadd = 0, numpixels = 0, 
+	curpixel = 0;
+
+	deltax = ABS(x2 - x1);        /* The difference between the x's */
+	deltay = ABS(y2 - y1);        /* The difference between the y's */
+	x = x1;                       /* Start x off at the first pixel */
+	y = y1;                       /* Start y off at the first pixel */
+
+	if (x2 >= x1)                 /* The x-values are increasing */
+	{
+	 xinc1 = 1;
+	 xinc2 = 1;
+	}
+	else                          /* The x-values are decreasing */
+	{
+	 xinc1 = -1;
+	 xinc2 = -1;
+	}
+
+	if (y2 >= y1)                 /* The y-values are increasing */
+	{
+	 yinc1 = 1;
+	 yinc2 = 1;
+	}
+	else                          /* The y-values are decreasing */
+	{
+	 yinc1 = -1;
+	 yinc2 = -1;
+	}
+
+	if (deltax >= deltay)         /* There is at least one x-value for every y-value */
+	{
+	 xinc1 = 0;                  /* Don't change the x when numerator >= denominator */
+	 yinc2 = 0;                  /* Don't change the y for every iteration */
+	 den = deltax;
+	 num = deltax / 2;
+	 numadd = deltay;
+	 numpixels = deltax;         /* There are more x-values than y-values */
+	}
+	else                          /* There is at least one y-value for every x-value */
+	{
+	 xinc2 = 0;                  /* Don't change the x for every iteration */
+	 yinc1 = 0;                  /* Don't change the y when numerator >= denominator */
+	 den = deltay;
+	 num = deltay / 2;
+	 numadd = deltax;
+	 numpixels = deltay;         /* There are more y-values than x-values */
+	}
+	for (curpixel = 0; curpixel <= numpixels; curpixel++)
+	{
+		NEUQ_LCD200_DrawPoint(x,y,LCD200_Config.Pen_Color);             /* Draw the current pixel */
+	 num += numadd;              /* Increase the numerator by the top of the fraction */
+	 if (num >= den)             /* Check if numerator >= denominator */
+	 {
+		num -= den;               /* Calculate the new numerator value */
+		x += xinc1;               /* Change the x as appropriate */
+		y += yinc1;               /* Change the y as appropriate */
+	 }
+	 x += xinc2;                 /* Change the x as appropriate */
+	 y += yinc2;                 /* Change the y as appropriate */
+	}  
+}
+
+void NEUQ_LCD200_DrawCircle(uint16_t x, uint16_t y, uint16_t r){
+	int Xadd = -r, Yadd = 0, err = 2-2*r, e2;
+	do {   
+
+		NEUQ_LCD200_DrawPoint(x-Xadd,y+Yadd,LCD200_Config.Pen_Color);
+		NEUQ_LCD200_DrawPoint(x+Xadd,y+Yadd,LCD200_Config.Pen_Color);
+		NEUQ_LCD200_DrawPoint(x+Xadd,y-Yadd,LCD200_Config.Pen_Color);
+		NEUQ_LCD200_DrawPoint(x-Xadd,y-Yadd,LCD200_Config.Pen_Color);
+		
+		e2 = err;
+		if (e2 <= Yadd) {
+			err += ++Yadd*2+1;
+			if (-Xadd == Yadd && e2 <= Xadd) e2 = 0;
+		}
+		if (e2 > Xadd) err += ++Xadd*2+1;
+    }
+    while (Xadd <= 0);   
+}
+
+void NEUQ_LCD200_DisplayPicture(uint16_t x, uint16_t y, uint16_t width, uint16_t height,uint16_t *rgb565_data) {
+    uint32_t total = width * height;
+
+    // 设置屏幕显示区域
+    NEUQ_LCD200_SetAddress(x, y, x + width - 1, y + height - 1);
+
+	NEUQ_LCD200_WriteBuff(rgb565_data,height*width);
+}

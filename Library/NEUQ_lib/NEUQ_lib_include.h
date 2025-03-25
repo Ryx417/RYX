@@ -8,3 +8,4 @@
 #include "NEUQ_Hard_SPI.h"
 #include "NEUQ_GPIO.h"
 #include "NEUQ_LCD200.h"
+#include "NEUQ_CONSTS.h"
