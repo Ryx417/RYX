@@ -3,11 +3,15 @@
 void User_Main(void){
     // NEUQ_Uart_init(UART_0,UART_BAUD_115200);
     NEUQ_Debug_init();
+    NEUQ_Delay_init();
 
     printf("sys init\n");
 
+    NEUQ_OV5640_init();
+
     NEUQ_MPU6050_init();
     NEUQ_LCD200_init();
+
 
     NEUQ_LCD200_DisplayPicture(40,0,240,240,(uint16_t*)NEU_logo);
 

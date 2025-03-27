@@ -25,4 +25,10 @@ extern pFONT ASCII_Font12; 	// 1206 ×ÖÌå
 extern const uint16_t NEU_logo[57600];
 
 
+extern const uint8_t OV5640_AF_Firmware[4077];
+extern const uint16_t OV5640_INIT_Config[254][2];
+extern const uint8_t OV5640_Effect_Config[4][4];
+extern const uint8_t OV5640_Contrast_Config[7][2];
+extern const uint8_t OV5640_Brightness_Config[9][2];
+
 #endif 
