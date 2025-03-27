@@ -5,6 +5,10 @@ UART_HandleTypeDef UART_1_handle={0};
 UART_HandleTypeDef UART_2_handle={0};
 UART_HandleTypeDef UART_3_handle={0};
 
+uint8_t UART_0_RX_dat=0;
+uint8_t UART_1_RX_dat=0;
+uint8_t UART_2_RX_dat=0;
+uint8_t UART_3_RX_dat=0;
 
 void NEUQ_Uart_init(UART_DEV_ENUM DEV_select,UART_BAUD_ENUM BAUD_select){
     UART_HandleTypeDef *Handle_use=NULL;
@@ -147,5 +151,87 @@ void NEUQ_Uart_write_string(UART_DEV_ENUM DEV_select,uint8_t *str){
 void NEUQ_Uart_write_data(UART_DEV_ENUM DEV_select,uint8_t *pdata,uint32_t len){
     for(int i=0;i<len;i++){
         NEUQ_Uart_write_byte(DEV_select,pdata[i]);
+    }
+}
+
+void NEUQ_Uart_Enable_RX_Interrupt(UART_DEV_ENUM DEV_select,uint8_t priority){
+    switch(DEV_select){
+        case UART_0:{
+            HAL_NVIC_SetPriority(USART1_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(USART1_IRQn);         
+            HAL_UART_Receive_IT(&UART_0_handle,&UART_0_RX_dat,1);
+            break;
+        }
+        case UART_1:{
+            HAL_NVIC_SetPriority(USART2_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(USART2_IRQn);    
+            HAL_UART_Receive_IT(&UART_1_handle,&UART_1_RX_dat,1);
+            break;
+        }
+        case UART_2:{
+            HAL_NVIC_SetPriority(USART3_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(USART3_IRQn);    
+            HAL_UART_Receive_IT(&UART_2_handle,&UART_2_RX_dat,1);
+            break;
+        }
+        case UART_3:{
+            HAL_NVIC_SetPriority(UART4_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(UART4_IRQn);    
+            HAL_UART_Receive_IT(&UART_3_handle,&UART_3_RX_dat,1);
+            break;
+        }
+    }
+}
+
+void NEUQ_Uart_Enable_TX_Interrupt(UART_DEV_ENUM DEV_select,uint8_t priority){
+    switch(DEV_select){
+        case UART_0:{
+            HAL_NVIC_SetPriority(USART1_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(USART1_IRQn);         
+            __HAL_UART_ENABLE_IT(&UART_0_handle,UART_IT_TC);
+            break;
+        }
+        case UART_1:{
+            HAL_NVIC_SetPriority(USART2_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(USART2_IRQn);    
+            HAL_UART_Receive_IT(&UART_1_handle,&UART_1_RX_dat,1);
+            break;
+        }
+        case UART_2:{
+            HAL_NVIC_SetPriority(USART3_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(USART3_IRQn);    
+            HAL_UART_Receive_IT(&UART_2_handle,&UART_2_RX_dat,1);
+            break;
+        }
+        case UART_3:{
+            HAL_NVIC_SetPriority(UART4_IRQn, priority, 0);// 设置中断优先级
+            HAL_NVIC_EnableIRQ(UART4_IRQn);    
+            HAL_UART_Receive_IT(&UART_3_handle,&UART_3_RX_dat,1);
+            break;
+        }
+    }
+}
+
+void USART1_IRQHandler(void){HAL_UART_IRQHandler(&UART_0_handle);}
+void USART2_IRQHandler(void){HAL_UART_IRQHandler(&UART_1_handle);}
+void USART3_IRQHandler(void){HAL_UART_IRQHandler(&UART_2_handle);}
+void UART4_IRQHandler(void){HAL_UART_IRQHandler(&UART_3_handle);}
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
+    if(huart->Instance==USART1){
+        TS_UART_0_RX_CALLBACK(UART_0_RX_dat);
+        HAL_UART_Receive_IT(&UART_0_handle,&UART_0_RX_dat,1);
+    }
+    else if(huart->Instance==USART2){
+        TS_UART_1_RX_CALLBACK(UART_1_RX_dat);
+        HAL_UART_Receive_IT(&UART_1_handle,&UART_1_RX_dat,1);
+    }
+    else if(huart->Instance==USART3){
+        TS_UART_2_RX_CALLBACK(UART_2_RX_dat);
+        HAL_UART_Receive_IT(&UART_2_handle,&UART_2_RX_dat,1);
+    }
+    else if(huart->Instance==UART4){
+        TS_UART_3_RX_CALLBACK(UART_3_RX_dat);
+        HAL_UART_Receive_IT(&UART_3_handle,&UART_3_RX_dat,1);
     }
 }
