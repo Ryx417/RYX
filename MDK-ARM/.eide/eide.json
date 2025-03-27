@@ -73,7 +73,7 @@
         "proType": "SWD",
         "resetMode": "default",
         "runAfterProgram": true,
-        "speed": "256000",
+        "speed": 4000,
         "address": "0x08000000",
         "elFile": "None",
         "optionBytes": ".eide/neuq_stm32f407vet6_opensource_library.st.option.bytes.ini",
@@ -102,8 +102,7 @@
           "../Library/NEUQ_lib",
           "../Library/NEUQ_lib/NEUQ_lib_Driver",
           "../Library/NEUQ_lib/NEUQ_lib_Debug",
-          "../Library/NEUQ_lib/NEUQ_lib_Device",
-          "../Library/NEUQ_lib/NEUQ_lib_APP"
+          "../Library/NEUQ_lib/NEUQ_lib_Device"
         ],
         "libList": [],
         "defineList": [

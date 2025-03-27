@@ -10,5 +10,8 @@
 #include "NEUQ_LCD200.h"
 #include "NEUQ_CONSTS.h"
 #include "NEUQ_PIT.h"
+#include "NEUQ_Soft_IIC.h"
+#include "NEUQ_Delay.h"
+#include "NEUQ_OV5640.h"
 
 #include "../../User/NEUQ_Interrupts.h"
