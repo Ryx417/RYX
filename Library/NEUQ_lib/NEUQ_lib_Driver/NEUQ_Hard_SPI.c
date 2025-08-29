@@ -49,7 +49,7 @@ void NEUQ_Hard_SPI_init(Hard_SPI_DEV_ENUM DEV_select,Hard_SPI_SCK_ENUM SCK_selec
                     HAL_GPIO_Init(GPIOA,&GPIO_initure);
                     break;
                 }
-                case Hard_SPI_1_SCK_PB5:{
+                case Hard_SPI_1_SDA_PB5:{
                     __HAL_RCC_GPIOB_CLK_ENABLE();
                     GPIO_InitTypeDef GPIO_initure={0};
 

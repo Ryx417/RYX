@@ -19,7 +19,7 @@ typedef enum{
 
 typedef enum{
     Hard_SPI_1_SDA_PA7,   
-    Hard_SPI_1_SCK_PB5,
+    Hard_SPI_1_SDA_PB5,
 }Hard_SPI_SDA_ENUM;
 
 void NEUQ_Hard_SPI_init(Hard_SPI_DEV_ENUM DEV_select,Hard_SPI_SCK_ENUM SCK_select,Hard_SPI_SDA_ENUM SDA_select,GPIO_Ports_ENUM CS_select);

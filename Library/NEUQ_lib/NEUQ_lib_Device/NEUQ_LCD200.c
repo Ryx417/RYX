@@ -47,7 +47,10 @@ void NEUQ_LCD200_init(void){
 	printf("spi inited\n");
 	NEUQ_GPIO_init(LCD200_DC_USE,GPIO_Mode_Output_PushPull,GPIO_High);
 	NEUQ_GPIO_init(LCD200_BL_USE,GPIO_Mode_Output_PushPull,GPIO_Low);
-    HAL_Delay(10);               // 屏幕刚完成复位时（包括上电复位），需要等待5ms才能发送指令
+	NEUQ_GPIO_init(LCD200_RST_USE,GPIO_Mode_Output_PushPull,GPIO_Low);
+    HAL_Delay(5);               // 屏幕刚完成复位时（包括上电复位），需要等待5ms才能发送指令
+	NEUQ_GPIO_write(LCD200_RST_USE,GPIO_High);
+	HAL_Delay(5); 
 
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
 

@@ -7,10 +7,11 @@
 
 #define LCD200_SPI_USE  (Hard_SPI_1)
 #define LCD200_SCK_USE  (Hard_SPI_1_SCK_PB3)
-#define LCD200_SDA_USE  (Hard_SPI_1_SCK_PB5)
+#define LCD200_SDA_USE  (Hard_SPI_1_SDA_PB5)
 #define LCD200_CS_USE   (PB4)
 #define LCD200_DC_USE   (PB6)
 #define LCD200_BL_USE   (PB7)
+#define LCD200_RST_USE  (PD7)
 
 #define LCD200_Width     240		// LCD的像素长度
 #define LCD200_Height    320		// LCD的像素宽度

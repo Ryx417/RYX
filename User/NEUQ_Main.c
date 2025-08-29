@@ -7,9 +7,9 @@ void User_Main(void){
 
     printf("sys init\n");
 
-    NEUQ_OV5640_init();
+    // NEUQ_OV5640_init();
 
-    NEUQ_MPU6050_init();
+    // NEUQ_MPU6050_init();
     NEUQ_LCD200_init();
 
 
