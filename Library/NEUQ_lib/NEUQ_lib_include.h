@@ -13,5 +13,6 @@
 #include "NEUQ_Soft_IIC.h"
 #include "NEUQ_Delay.h"
 #include "NEUQ_OV5640.h"
+#include "NEUQ_Encoder.h"
 
 #include "../../User/NEUQ_Interrupts.h"
