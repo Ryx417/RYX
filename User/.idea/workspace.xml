@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a0682541-1bbb-46c6-b214-9fe960de4718" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_IMU_Solve.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_IMU_Solve.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_IMU_Solve.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_IMU_Solve.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_PID.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_PID.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_PID.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_APP/NEUQ_PID.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Debug/NEUQ_UART_Debug.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Debug/NEUQ_UART_Debug.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Debug/NEUQ_UART_Debug.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Debug/NEUQ_UART_Debug.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_LCD200.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_LCD200.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_LCD200.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_LCD200.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_MPU6050.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_MPU6050.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_MPU6050.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_MPU6050.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_OV5640.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_OV5640.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_OV5640.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Device/NEUQ_OV5640.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_ADC.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_ADC.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_ADC.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_ADC.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_CONSTS.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_CONSTS.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_CONSTS.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_CONSTS.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Delay.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Delay.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Delay.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Delay.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_EXTI.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_EXTI.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_EXTI.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_EXTI.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Encoder.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Encoder.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Encoder.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Encoder.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_GPIO.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_GPIO.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_GPIO.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_GPIO.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_IIC.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_IIC.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_IIC.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_IIC.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_SPI.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_SPI.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_SPI.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Hard_SPI.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PIT.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PIT.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PIT.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PIT.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PWM.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PWM.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PWM.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_PWM.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Soft_IIC.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Soft_IIC.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Soft_IIC.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Soft_IIC.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Uart.c" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Uart.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Uart.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_Driver/NEUQ_Uart.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_include.h" beforeDir="false" afterPath="$PROJECT_DIR$/../Library/NEUQ_lib/NEUQ_lib_include.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../MDK-ARM/.eide/eide.json" beforeDir="false" afterPath="$PROJECT_DIR$/../MDK-ARM/.eide/eide.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../MDK-ARM/RTE/_NEUQ_STM32F407VET6_Opensource_Library/RTE_Components.h" beforeDir="false" afterPath="$PROJECT_DIR$/../MDK-ARM/RTE/_NEUQ_STM32F407VET6_Opensource_Library/RTE_Components.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NEUQ_Interrupts.c" beforeDir="false" afterPath="$PROJECT_DIR$/NEUQ_Interrupts.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NEUQ_Interrupts.h" beforeDir="false" afterPath="$PROJECT_DIR$/NEUQ_Interrupts.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NEUQ_Main.c" beforeDir="false" afterPath="$PROJECT_DIR$/NEUQ_Main.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NEUQ_Main.h" beforeDir="false" afterPath="$PROJECT_DIR$/NEUQ_Main.h" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2025" />
+    <option name="minorVersion" value="1.1" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="32VXNxAeO5QA4ctIDtsWG3Enm0H" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "NEUQ__SmartCar",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="a0682541-1bbb-46c6-b214-9fe960de4718" name="更改" comment="" />
+      <created>1757506677332</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757506677332</updated>
+      <workItem from="1757506679113" duration="16000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

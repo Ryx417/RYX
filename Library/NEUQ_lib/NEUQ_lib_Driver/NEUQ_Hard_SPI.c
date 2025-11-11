@@ -1,9 +1,49 @@
+/*********************************************************************************************************************
+* NEUQ Library 即（东北大学秦皇岛分校 开源库）是一个基于官方 HAL 库的第三方开源库
+* Copyright (c) 2025 NEUQ SmartCar Lab
+*
+* 本文件是 NEUQ Library 的一部分
+*
+* NEUQ Library 是免费软件
+* 您可以根据自由软件基金会发布的 GPL（GNU General Public License，即 GNU通用公共许可证）的条款
+* 即 GPL 的第3版（即 GPL3.0）或（您选择的）任何后来的版本，重新发布和/或修改它
+*
+* 本开源库的发布是希望它能发挥作用，但并未对其作任何的保证
+* 甚至没有隐含的适销性或适合特定用途的保证
+* 更多细节请参见 GPL
+*
+* 您应该在收到本开源库的同时收到一份 GPL 的副本
+* 如果没有，请参阅<https://www.gnu.org/licenses/>
+*
+* 额外注明：
+* 本开源库使用 GPL3.0 开源许可证协议 
+* 欢迎各位使用并传播本程序 但修改内容时必须保留作者的版权声明（即本声明）
+*
+* 文件名称          NEUQ_Hard_SPI
+* 组织名称          东北大学秦皇岛分校 智能车实验室
+* 版本信息          查看 libraries/doc 文件夹内 version 文件 版本说明
+* 开发环境          MDK-ARM v5.38
+* 适用平台          STM32F407VE
+*
+* 修改记录
+* 日期              作者                备注
+* 2025-09-05        张瑞        first version
+********************************************************************************************************************/
 #include "NEUQ_lib_include.h"
 
 SPI_HandleTypeDef Hard_SPI_1_Handle={0};
 SPI_HandleTypeDef Hard_SPI_2_Handle={0};
 SPI_HandleTypeDef Hard_SPI_3_Handle={0};
 
+//============================================================================
+// 函数功能：初始化硬件SPI
+// 入口参数：DEV_select:选择使用的SPI设备
+//          SCK_select:选择SCK引脚
+//          SDA_select:选择SDA引脚
+//          CS_select:选择CS引脚
+// 返回参数：无
+// 使用示例：NEUQ_Hard_SPI_init(Hard_SPI_1,Hard_SPI_1_SCK_PA5,Hard_SPI_1_SDA_PA7,GPIOA_PIN4);
+//============================================================================
 void NEUQ_Hard_SPI_init(Hard_SPI_DEV_ENUM DEV_select,Hard_SPI_SCK_ENUM SCK_select,Hard_SPI_SDA_ENUM SDA_select,GPIO_Ports_ENUM CS_select){
     SPI_HandleTypeDef *Handle_use=NULL;
 
@@ -92,6 +132,14 @@ void NEUQ_Hard_SPI_init(Hard_SPI_DEV_ENUM DEV_select,Hard_SPI_SCK_ENUM SCK_selec
     // HAL_SPI_Transmit
 }
 
+//============================================================================
+// 函数功能：SPI写入一个字节
+// 入口参数：DEV_select:选择使用的SPI设备
+//          CS_select:选择CS引脚
+//          byte:要写入的字节
+// 返回参数：无
+// 使用示例：NEUQ_Hard_SPI_write_byte(Hard_SPI_1,GPIOA_PIN4,0xFF);
+//============================================================================
 void NEUQ_Hard_SPI_write_byte(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_select,uint8_t byte){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){
@@ -119,6 +167,14 @@ void NEUQ_Hard_SPI_write_byte(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_se
     #endif
 }
 
+//============================================================================
+// 函数功能：SPI写入两个字节
+// 入口参数：DEV_select:选择使用的SPI设备
+//          CS_select:选择CS引脚
+//          bytes:要写入的两个字节
+// 返回参数：无
+// 使用示例：NEUQ_Hard_SPI_write_2byte(Hard_SPI_1,GPIOA_PIN4,0xFFFF);
+//============================================================================
 void NEUQ_Hard_SPI_write_2byte(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_select,uint16_t bytes){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){
@@ -142,6 +198,16 @@ void NEUQ_Hard_SPI_write_2byte(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_s
     #endif
 }
 
+//============================================================================
+// 函数功能：SPI写入多字节8位数据
+// 入口参数：DEV_select:选择使用的SPI设备
+//          CS_select:选择CS引脚
+//          data:要写入的数据
+//          len:数据长度
+// 返回参数：无
+// 使用示例：uint8_t data[3]={0x01,0x02,0x03};
+//          NEUQ_Hard_SPI_write_8bit_data(Hard_SPI_1,GPIOA_PIN4,data,3);
+//============================================================================
 void NEUQ_Hard_SPI_write_8bit_data(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_select,uint8_t *data,uint32_t len){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){
@@ -175,6 +241,16 @@ void NEUQ_Hard_SPI_write_8bit_data(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM 
 
 }
 
+//============================================================================
+// 函数功能：SPI写入多字节16位数据
+// 入口参数：DEV_select:选择使用的SPI设备
+//          CS_select:选择CS引脚
+//          data:要写入的数据
+//          len:数据长度
+// 返回参数：无
+// 使用示例：uint16_t data[3]={0x0102,0x0304,0x0506};
+//          NEUQ_Hard_SPI_write_16bit_data(Hard_SPI_1,GPIOA_PIN4,data,3);
+//============================================================================
 void NEUQ_Hard_SPI_write_16bit_data(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM CS_select,uint16_t *data,uint32_t len){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){
@@ -208,6 +284,12 @@ void NEUQ_Hard_SPI_write_16bit_data(Hard_SPI_DEV_ENUM DEV_select,GPIO_Ports_ENUM
 
 }
 
+//============================================================================
+// 函数功能：切换到16位数据模式
+// 入口参数：DEV_select:选择使用的SPI设备
+// 返回参数：无
+// 使用示例：NEUQ_Hard_SPI_switch_to_16bit_mode(Hard_SPI_1);
+//============================================================================
 void NEUQ_Hard_SPI_switch_to_16bit_mode(Hard_SPI_DEV_ENUM DEV_select){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){
@@ -222,6 +304,12 @@ void NEUQ_Hard_SPI_switch_to_16bit_mode(Hard_SPI_DEV_ENUM DEV_select){
     Handle_use->Instance->CR1 |= SPI_CR1_SPE;
 }
 
+//============================================================================
+// 函数功能：切换到8位数据模式
+// 入口参数：DEV_select:选择使用的SPI设备
+// 返回参数：无
+// 使用示例：NEUQ_Hard_SPI_switch_to_8bit_mode(Hard_SPI_1);
+//============================================================================
 void NEUQ_Hard_SPI_switch_to_8bit_mode(Hard_SPI_DEV_ENUM DEV_select){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){
@@ -236,6 +324,12 @@ void NEUQ_Hard_SPI_switch_to_8bit_mode(Hard_SPI_DEV_ENUM DEV_select){
     Handle_use->Instance->CR1 |= SPI_CR1_SPE;
 }
 
+//============================================================================
+// 函数功能：等待SPI空闲
+// 入口参数：DEV_select:选择使用的SPI设备
+// 返回参数：无
+// 使用示例：NEUQ_Hard_SPI_wait_idle(Hard_SPI_1);
+//============================================================================
 void NEUQ_Hard_SPI_wait_idle(Hard_SPI_DEV_ENUM DEV_select){
     SPI_HandleTypeDef *Handle_use=NULL;
     switch(DEV_select){

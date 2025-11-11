@@ -1,3 +1,34 @@
+/*********************************************************************************************************************
+* NEUQ Library 即（东北大学秦皇岛分校 开源库）是一个基于官方 HAL 库的第三方开源库
+* Copyright (c) 2025 NEUQ SmartCar Lab
+*
+* 本文件是 NEUQ Library 的一部分
+*
+* NEUQ Library 是免费软件
+* 您可以根据自由软件基金会发布的 GPL（GNU General Public License，即 GNU通用公共许可证）的条款
+* 即 GPL 的第3版（即 GPL3.0）或（您选择的）任何后来的版本，重新发布和/或修改它
+*
+* 本开源库的发布是希望它能发挥作用，但并未对其作任何的保证
+* 甚至没有隐含的适销性或适合特定用途的保证
+* 更多细节请参见 GPL
+*
+* 您应该在收到本开源库的同时收到一份 GPL 的副本
+* 如果没有，请参阅<https://www.gnu.org/licenses/>
+*
+* 额外注明：
+* 本开源库使用 GPL3.0 开源许可证协议 
+* 欢迎各位使用并传播本程序 但修改内容时必须保留作者的版权声明（即本声明）
+*
+* 文件名称          NEUQ_LCD200
+* 组织名称          东北大学秦皇岛分校 智能车实验室
+* 版本信息          查看 libraries/doc 文件夹内 version 文件 版本说明
+* 开发环境          MDK-ARM v5.38
+* 适用平台          STM32F407VE
+*
+* 修改记录
+* 日期              作者                备注
+* 2025-09-20        张瑞        first version
+********************************************************************************************************************/
 #include "NEUQ_lib_include.h"
 
 LCD200_Config_Struct  LCD200_Config={0};
@@ -9,6 +40,13 @@ static pFONT *LCD200_AsciiFonts;		// 英文字体，ASCII字符集
 // 例如，用户需要显示32*32的汉字时，需要的大小为 32*32*2 = 2048 字节（每个像素点占2字节）
 uint16_t  LCD200_Buff[4096];        // LCD缓冲区，16位宽（每个像素点占2字节）
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_WriteCommand
+// 函数功能 : 向LCD200写入一字节指令
+// 输入参数 : lcd_command : 要写入的指令
+// 输出参数 : 无
+// 返 回 值 : 无
+//==============================================================================================
 void NEUQ_LCD200_WriteCommand(uint8_t lcd_command){
 	NEUQ_Hard_SPI_wait_idle(LCD200_SPI_USE);
 	NEUQ_GPIO_write(LCD200_DC_USE,GPIO_Low);//	DC引脚输出低，代表写指令
@@ -17,19 +55,48 @@ void NEUQ_LCD200_WriteCommand(uint8_t lcd_command){
 	NEUQ_GPIO_write(LCD200_DC_USE,GPIO_High);//	DC引脚输出高，代表写数据		
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_WriteData_8bit
+// 函数功能 : 向LCD200写入一字节数据
+// 输入参数 : lcd_data : 要写入的数据
+// 输出参数 : 无
+// 返 回 值 : 无
+//==============================================================================================
 void NEUQ_LCD200_WriteData_8bit(uint8_t lcd_data){
 	NEUQ_Hard_SPI_write_byte(LCD200_SPI_USE,LCD200_CS_USE,lcd_data);// 发送数据
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_WriteData_16bit
+// 函数功能 : 向LCD200写入两字节数据
+// 输入参数 : lcd_data : 要写入的数据
+// 输出参数 : 无
+// 返 回 值 : 无
+//==============================================================================================
 void NEUQ_LCD200_WriteData_16bit(uint16_t lcd_data){
 	NEUQ_Hard_SPI_write_2byte(LCD200_SPI_USE,LCD200_CS_USE,lcd_data);// 发送数据
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_WriteData_16bit_in_8bit_mode
+// 函数功能 : 向LCD200写入两字节数据，使用8位SPI模式
+// 输入参数 : lcd_data : 要写入的数据
+// 输出参数 : 无
+// 返 回 值 : 无
+//==============================================================================================
 void NEUQ_LCD200_WriteData_16bit_in_8bit_mode(uint16_t lcd_data){
 	NEUQ_Hard_SPI_write_byte(LCD200_SPI_USE,LCD200_CS_USE,lcd_data>>8);// 发送高字节
 	NEUQ_Hard_SPI_write_byte(LCD200_SPI_USE,LCD200_CS_USE,lcd_data);// 发送低字节
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_WriteBuff
+// 函数功能 : 向LCD200写入一片缓冲区数据
+// 输入参数 : DataBuff : 要写入的数据缓冲区
+//            DataSize : 要写入的数据长度，单位为 16位数据个数
+// 输出参数 : 无
+// 返 回 值 : 无
+//==============================================================================================
 void NEUQ_LCD200_WriteBuff(uint16_t *DataBuff, uint16_t DataSize){
 	NEUQ_Hard_SPI_switch_to_16bit_mode(LCD200_SPI_USE);
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);
@@ -41,6 +108,14 @@ void NEUQ_LCD200_WriteBuff(uint16_t *DataBuff, uint16_t DataSize){
 	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_init
+// 函数功能 : 初始化LCD200驱动
+// 输入参数 : 无
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_init();
+//==============================================================================================
 void NEUQ_LCD200_init(void){
 	NEUQ_Hard_SPI_init(LCD200_SPI_USE,LCD200_SCK_USE,LCD200_SDA_USE,LCD200_CS_USE);
 	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
@@ -158,6 +233,16 @@ printf("cmd write\n");
 	NEUQ_GPIO_write(LCD200_BL_USE,GPIO_High);  // 引脚输出高电平点亮背光
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_SetAddress
+// 函数功能 : 设置LCD200的显存写入区域
+// 输入参数 : x1 : 起始X坐标
+//            y1 : 起始Y坐标
+//            x2 : 结束X坐标
+//            y2 : 结束Y坐标
+// 输出参数 : 无
+// 返 回 值 : 无
+//==============================================================================================
 void NEUQ_LCD200_SetAddress(uint16_t x1,uint16_t y1,uint16_t x2,uint16_t y2){
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC
 	
@@ -175,6 +260,14 @@ void NEUQ_LCD200_SetAddress(uint16_t x1,uint16_t y1,uint16_t x2,uint16_t y2){
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);	// 片选拉高	
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_SetPenColor
+// 函数功能 : 设置LCD200的画笔颜色
+// 输入参数 : Color : 画笔颜色，使用 0x00RRGGB
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_SetPenColor(LCD_BLACK); // 设置画笔颜色为红色
+//==============================================================================================
 void NEUQ_LCD200_SetPenColor(uint32_t Color){
 	uint16_t Red_Value = 0, Green_Value = 0, Blue_Value = 0; //各个颜色通道的值
 
@@ -185,6 +278,14 @@ void NEUQ_LCD200_SetPenColor(uint32_t Color){
 	LCD200_Config.Pen_Color = (uint16_t)(Red_Value | Green_Value | Blue_Value);  // 将颜色写入全局LCD参数		
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_SetBackColor
+// 函数功能 : 设置LCD200的背景颜色
+// 输入参数 : Color : 背景颜色，使用 0x00RRGGB
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_SetBackColor(LCD_WHITE); // 设置背景颜色为白色
+//==============================================================================================
 void NEUQ_LCD200_SetBackColor(uint32_t Color){
 	uint16_t Red_Value = 0, Green_Value = 0, Blue_Value = 0; //各个颜色通道的值
 
@@ -195,6 +296,14 @@ void NEUQ_LCD200_SetBackColor(uint32_t Color){
 	LCD200_Config.Background_Color = (uint16_t)(Red_Value | Green_Value | Blue_Value);	// 将颜色写入全局LCD参数			   	
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_SetDirection
+// 函数功能 : 设置LCD200的显示方向
+// 输入参数 : dir : 显示方向
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_SetDirection(LCD200_DIR_Cross); // 设置为横屏显示
+//==============================================================================================
 void NEUQ_LCD200_SetDirection(LCD200_DIR_ENUM dir){
 	LCD200_Config.Direction = dir;    // 写入全局LCD参数
 
@@ -240,10 +349,26 @@ void NEUQ_LCD200_SetDirection(LCD200_DIR_ENUM dir){
    NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);	// 片选拉高			
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_SetAsciiFont
+// 函数功能 : 设置LCD200的ASCII字符集字体
+// 输入参数 : Asciifonts : 字体指针
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_SetAsciiFont(&ASCII_Font16); // 设置ASCII字符集字体为 1608
+//==============================================================================================
 void NEUQ_LCD200_SetAsciiFont(pFONT *Asciifonts){
 	LCD200_AsciiFonts = Asciifonts;
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_SetTextFont
+// 函数功能 : 根据字体宽度，设置LCD200的ASCII字符集字体
+// 输入参数 : fonts : 字体指针
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_SetTextFont(&ASCII_Font16); // 设置ASCII字符集字体为 1608
+//==============================================================================================
 void NEUQ_LCD200_SetTextFont(pFONT *fonts){
 	switch(fonts->Width ){
 		case 12:	LCD200_AsciiFonts = &ASCII_Font12;	break;	// 设置ASCII字符的字体为 1206
@@ -255,10 +380,26 @@ void NEUQ_LCD200_SetTextFont(pFONT *fonts){
 	}
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_ShowNumMode
+// 函数功能 : 设置LCD200显示变量时的模式，是填充空格还是填充0
+// 输入参数 : mode : 显示模式
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_ShowNumMode(Fill_Zero); // 设置变量显示模式为填充0
+//==============================================================================================
 void NEUQ_LCD200_ShowNumMode(uint8_t mode){
 	LCD200_Config.ShowNum_Mode = mode;
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_Clear
+// 函数功能 : 清屏
+// 输入参数 : 无
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_Clear(); // 清屏
+//==============================================================================================
 void NEUQ_LCD200_Clear(void){
 	NEUQ_LCD200_SetAddress(0,0,LCD200_Config.Width-1,LCD200_Config.Height-1);			//设置坐标	
 
@@ -274,6 +415,17 @@ void NEUQ_LCD200_Clear(void){
 	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_ClearRect
+// 函数功能 : 清除指定区域
+// 输入参数 : x : 起始X坐标
+//            y : 起始Y坐标
+//            width : 要清除的宽度
+//            height : 要清除的高度
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_ClearRect(10,10,50,50); // 清除从(10,10)开始，宽50，高50的区域
+//==============================================================================================
 void NEUQ_LCD200_ClearRect(uint16_t x, uint16_t y, uint16_t width, uint16_t height){
 	NEUQ_LCD200_SetAddress( x, y, x+width-1, y+height-1);	// 设置坐标	
 	NEUQ_Hard_SPI_switch_to_16bit_mode(LCD200_SPI_USE);
@@ -286,6 +438,16 @@ void NEUQ_LCD200_ClearRect(uint16_t x, uint16_t y, uint16_t width, uint16_t heig
 	NEUQ_Hard_SPI_switch_to_8bit_mode(LCD200_SPI_USE);
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DrawPoint
+// 函数功能 : 在指定位置画一个点
+// 输入参数 : x : X坐标
+//            y : Y坐标
+//            color : 颜色，使用 0x00RRGGB
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DrawPoint(10,10,LCD_RED); // 在(10,10)位置画一个红色的点
+//==============================================================================================
 void NEUQ_LCD200_DrawPoint(uint16_t x,uint16_t y,uint32_t color){
 	NEUQ_LCD200_SetAddress(x,y,x,y);	//	设置坐标 
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_Low);	// 片选拉低，使能IC，开始通信
@@ -294,6 +456,16 @@ void NEUQ_LCD200_DrawPoint(uint16_t x,uint16_t y,uint32_t color){
 	NEUQ_GPIO_write(LCD200_CS_USE,GPIO_High);;	// 片选拉高	
 } 
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DisplayChar
+// 函数功能 : 在指定位置显示一个ASCII字符
+// 输入参数 : x : 起始X坐标
+//            y : 起始Y坐标
+//            c : 要显示的ASCII字符
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DisplayChar(10,10,'A'); // 在(10,10)位置显示字符 'A'
+//==============================================================================================
 void NEUQ_LCD200_DisplayChar(uint16_t x, uint16_t y,uint8_t c){
 	uint16_t i = 0, w = 0;		// 计数变量
    	uint8_t   disChar;		//存储字符的地址
@@ -325,6 +497,16 @@ void NEUQ_LCD200_DisplayChar(uint16_t x, uint16_t y,uint8_t c){
 	NEUQ_LCD200_WriteBuff(LCD200_Buff,LCD200_AsciiFonts->Width*LCD200_AsciiFonts->Height);          // 写入显存
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DisplayString
+// 函数功能 : 在指定位置显示一个字符串
+// 输入参数 : x : 起始X坐标
+//            y : 起始Y坐标
+//            p : 要显示的字符串
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DisplayString(10,10,"NEUQ"); // 在(10,10)位置显示字符串 "NEUQ"
+//==============================================================================================
 void NEUQ_LCD200_DisplayString( uint16_t x, uint16_t y, char *p) {  
 	while ((x < LCD200_Config.Width) && (*p != '\0')){	//判断显示坐标是否超出显示区域并且字符是否为空字符
 		NEUQ_LCD200_DisplayChar( x,y,*p);
@@ -333,6 +515,17 @@ void NEUQ_LCD200_DisplayString( uint16_t x, uint16_t y, char *p) {
 	}
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_Display_int32
+// 函数功能 : 在指定位置显示一个32位整数
+// 输入参数 : x : 起始X坐标
+//            y : 起始Y坐标
+//            number : 要显示的32位整数
+//            len : 显示的最大长度，超过则截断，未超过则原样显示
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_Display_int32(10,10,-12345,5); // 在(10,10)位置显示整数 -12345
+//==============================================================================================
 void NEUQ_LCD200_Display_int32(uint16_t x, uint16_t y, int32_t number, uint8_t len) {
     char Number_Buffer[15];        // 最终用于显示的字符串
     char Temp_Buffer[15];          // 用于初步转换整数 -> 字符串
@@ -355,6 +548,18 @@ void NEUQ_LCD200_Display_int32(uint16_t x, uint16_t y, int32_t number, uint8_t l
     NEUQ_LCD200_DisplayString(x, y, Number_Buffer);
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DisplayFloat
+// 函数功能 : 在指定位置显示一个浮点数
+// 输入参数 : x : 起始X坐标
+//            y : 起始Y坐标
+//            number : 要显示的浮点数
+//            len : 显示的最大长度，超过则截断，未超过则原样显示
+//            decimal : 小数点后保留的位数
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DisplayFloat(10,10,-3.14159,6,2); // 在(10,10)位置显示浮点数 -3.14
+//==============================================================================================
 void NEUQ_LCD200_DisplayFloat(uint16_t x, uint16_t y, float number, uint8_t len, uint8_t decimal) {
     char raw_buf[32];
     char final_buf[32];
@@ -399,6 +604,17 @@ void NEUQ_LCD200_DisplayFloat(uint16_t x, uint16_t y, float number, uint8_t len,
 
 #define ABS(X)  ((X) > 0 ? (X) : -(X))    
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DrawLine
+// 函数功能 : 画线
+// 输入参数 : x1 : 起始X坐标
+//            y1 : 起始Y坐标
+//            x2 : 结束X坐标
+//            y2 : 结束Y坐标
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DrawLine(10,10,100,100); // 画一条从(10,10)到(100,100)的线
+//==============================================================================================
 void NEUQ_LCD200_DrawLine(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2){
 	int16_t deltax = 0, deltay = 0, x = 0, y = 0, xinc1 = 0, xinc2 = 0, 
 	yinc1 = 0, yinc2 = 0, den = 0, num = 0, numadd = 0, numpixels = 0, 
@@ -464,6 +680,16 @@ void NEUQ_LCD200_DrawLine(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2){
 	}  
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DrawCircle
+// 函数功能 : 画圆
+// 输入参数 : x : 圆心X坐标
+//            y : 圆心Y坐标
+//            r : 半径
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DrawCircle(100,100,50); // 画一个以(100,100)为圆心，50为半径的圆
+//==============================================================================================
 void NEUQ_LCD200_DrawCircle(uint16_t x, uint16_t y, uint16_t r){
 	int Xadd = -r, Yadd = 0, err = 2-2*r, e2;
 	do {   
@@ -483,11 +709,22 @@ void NEUQ_LCD200_DrawCircle(uint16_t x, uint16_t y, uint16_t r){
     while (Xadd <= 0);   
 }
 
+//==============================================================================================
+// 函数名称 : NEUQ_LCD200_DisplayPicture
+// 函数功能 : 显示图片
+// 输入参数 : x : 起始X坐标
+//            y : 起始Y坐标
+//            width : 图片宽度
+//            height : 图片高度
+//            *rgb565_data : 图片数据，必须是 RGB565 格式
+// 输出参数 : 无
+// 返 回 值 : 无
+// 使用示例 : NEUQ_LCD200_DisplayPicture(0,0,240,240,pic_data); // 在(0,0)位置显示一张240x240的图片，图片数据存储在 pic_data 数组中
+//==============================================================================================
 void NEUQ_LCD200_DisplayPicture(uint16_t x, uint16_t y, uint16_t width, uint16_t height,uint16_t *rgb565_data) {
     uint32_t total = width * height;
-
     // 设置屏幕显示区域
     NEUQ_LCD200_SetAddress(x, y, x + width - 1, y + height - 1);
 
-	NEUQ_LCD200_WriteBuff(rgb565_data,height*width);
+	NEUQ_LCD200_WriteBuff(rgb565_data,total);
 }
